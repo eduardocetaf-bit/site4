@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Academia Fit House Academia</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #0f0f0f;
+      color: #fff;
+      overflow-x: hidden;
+    }
+
+    header {
+      position: fixed;
+      width: 100%;
+      top: 0;
+      left: 0;
+      display: flex;
+      justify-content: space-between;
+      padding: 20px 50px;
+      background: rgba(0,0,0,0.6);
+      backdrop-filter: blur(10px);
+      z-index: 1000;
+    }
+
+    header h1 {
+      color: #ffd000;
+    }
+
+    nav a {
+      margin-left: 20px;
+      text-decoration: none;
+      color: #fff;
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      color: #ffd000;
+    }
+
+    .hero {
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.8)), url('foto.png');
+background-size: cover;
+background-position: center;
+animation:fadeIn 2s ease;
+}
+
+    .hero h2 {
+      font-size: 3rem;
+    }
+
+    .hero span {
+      color: #ffd000;
+    }
+
+    section {
+      padding: 100px 50px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: #1a1a1a;
+      padding: 20px;
+      border-radius: 15px;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 10px 30px rgba(255,208,0,0.3);
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 10px 25px;
+      background: #ffd000;
+      color: #000;
+      border-radius: 30px;
+      margin-top: 20px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      background: #ccaa00;
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px;
+      background: #000;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+  
+
+/* NOVAS ANIMAÇÕES */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: all 0.8s ease;
+}
+
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.hero h2 {
+  animation: zoomIn 1.5s ease;
+}
+
+.hero p {
+  animation: fadeIn 2.5s ease;
+}
+
+@keyframes zoomIn {
+  from { transform: scale(0.8); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Fit House Academia</h1>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#servicos">Serviços</a>
+    <a href="#planos">Planos</a>
+    <a href="https://api.whatsapp.com/send/?phone=5527992276882&text=Olá, vim pelo site da Fit House Academia&type=phone_number&app_absent=0" target="_blank">WhatsApp</a>
+  </nav>
+</header>
+
+<section class="hero" id="home">
+  <div>
+    <h2>Transforme seu corpo na <span>Fit House Academia</span></h2>
+    <p>Treine com os melhores profissionais</p>
+    <a href="#planos" class="btn">Começar Agora</a>
+  </div>
+</section>
+
+<section id="servicos" class="reveal">
+  <h2>Serviços</h2>
+  <div class="cards">
+    <div class="card">
+      <h3>Musculação</h3>
+      <p>Equipamentos modernos para seu treino completo.</p>
+    </div>
+    <div class="card">
+      <h3>Personal Trainer</h3>
+      <p>Acompanhamento individualizado.</p>
+    </div>
+    <div class="card">
+      <h3>Aulas</h3>
+      <p>Funcional, HIIT, Yoga e muito mais.</p>
+    </div>
+  </div>
+</section>
+
+<section id="planos" class="reveal">
+  <h2>Planos</h2>
+  <div class="cards">
+    <div class="card">
+      <h3>Básico</h3>
+      <p>R$ 79/mês</p>
+    </div>
+    <div class="card">
+      <h3>Premium</h3>
+      <p>R$ 129/mês</p>
+    </div>
+    <div class="card">
+      <h3>VIP</h3>
+      <p>R$ 199/mês</p>
+    </div>
+  </div>
+</section>
+
+<section id="contato" class="reveal">
+  <h2>Fale Conosco</h2>
+  <p>Entre em contato direto pelo WhatsApp 👇</p>
+  <a href="https://api.whatsapp.com/send/?phone=5527992276882&text=Olá, vim pelo site da Fit House Academia&type=phone_number&app_absent=0" target="_blank" class="btn">Chamar no WhatsApp</a>
+</section>
+
+<footer>
+  <p>© 2026 Fit House Academia Academia</p>
+</footer>
+
+
+<script>
+// animação ao rolar
+const reveals = document.querySelectorAll('.reveal');
+
+window.addEventListener('scroll', () => {
+  reveals.forEach(el => {
+    const top = el.getBoundingClientRect().top;
+    if (top < window.innerHeight - 100) {
+      el.classList.add('active');
+    }
+  });
+});
+</script>
+
+
+<script>
+// suavizar clique nos links do menu
+
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener('click', function(e) {
+    e.preventDefault();
+    const target = document.querySelector(this.getAttribute('href'));
+
+    if(target){
+      target.scrollIntoView({
+        behavior: 'smooth',
+        block: 'start'
+      });
+    }
+  });
+});
+</script>
+
+</body>
+</html>
